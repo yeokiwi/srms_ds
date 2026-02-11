@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Change Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Website Change Monitor</h1>
+            <p class="subtitle">Analyze any website for recent changes and updates from the last 30 days</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <form id="scan-form">
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="url-input"
+                            placeholder="Enter a website URL (e.g., example.com)"
+                            autocomplete="url"
+                            spellcheck="false"
+                        >
+                        <button type="submit" id="scan-btn">
+                            <span class="btn-text">Scan Website</span>
+                            <span class="btn-loading" style="display:none;">
+                                <span class="spinner"></span> Scanning...
+                            </span>
+                        </button>
+                    </div>
+                    <div id="url-error" class="error-message" style="display:none;"></div>
+
+                    <div class="focus-options">
+                        <span class="focus-label">Focus areas (optional):</span>
+                        <label><input type="checkbox" name="focus" value="announcements"> Announcements</label>
+                        <label><input type="checkbox" name="focus" value="pricing"> Pricing Changes</label>
+                        <label><input type="checkbox" name="focus" value="product"> Product Updates</label>
+                        <label><input type="checkbox" name="focus" value="blog"> Blog Posts</label>
+                        <label><input type="checkbox" name="focus" value="policy"> Policy Changes</label>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress-section" class="progress-section" style="display:none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Starting scan...</p>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="error-section" style="display:none;">
+                <div class="error-card">
+                    <h3>Scan Error</h3>
+                    <p id="error-message"></p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section" style="display:none;">
+                <!-- Summary -->
+                <div class="summary-card" id="summary-card">
+                    <div class="summary-header">
+                        <h2>Scan Results</h2>
+                        <div class="summary-meta">
+                            <span class="meta-item" id="meta-scan-date"></span>
+                            <span class="meta-item" id="meta-pages"></span>
+                            <span class="meta-item" id="meta-status"></span>
+                        </div>
+                    </div>
+                    <p id="summary-text" class="summary-text"></p>
+                    <p id="analysis-window" class="analysis-window"></p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters" id="filters-bar">
+                    <div class="filter-group">
+                        <span class="filter-label">Category:</span>
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="Announcements & News">Announcements</button>
+                        <button class="filter-btn" data-category="Product/Service Updates">Product</button>
+                        <button class="filter-btn" data-category="Pricing & Plan Changes">Pricing</button>
+                        <button class="filter-btn" data-category="Policy & Legal Updates">Policy</button>
+                        <button class="filter-btn" data-category="Content & Resource Updates">Content</button>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Confidence:</span>
+                        <button class="filter-btn active" data-confidence="all">All</button>
+                        <button class="filter-btn confidence-confirmed" data-confidence="Confirmed Recent">Confirmed</button>
+                        <button class="filter-btn confidence-likely" data-confidence="Likely Recent">Likely</button>
+                        <button class="filter-btn confidence-possibly" data-confidence="Possibly Recent">Possibly</button>
+                    </div>
+                </div>
+
+                <!-- Findings -->
+                <div id="findings-container" class="findings-container"></div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state" style="display:none;">
+                    <h3>No Recent Changes Found</h3>
+                    <p>No updates were detected in the last 30 days. This could be because:</p>
+                    <ul>
+                        <li>The site may not publish dated content</li>
+                        <li>Content may be behind a login or paywall</li>
+                        <li>The site relies heavily on JavaScript rendering</li>
+                        <li>Changes may exist on pages not crawled</li>
+                    </ul>
+                </div>
+
+                <!-- Limitations -->
+                <div id="limitations-card" class="limitations-card" style="display:none;">
+                    <h3>Limitations</h3>
+                    <ul id="limitations-list"></ul>
+                </div>
+
+                <!-- Export -->
+                <div class="export-bar">
+                    <button id="export-json-btn" class="export-btn">Export as JSON</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Website Change Monitor &mdash; Powered by LLM analysis</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
